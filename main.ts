@@ -35,6 +35,14 @@ function checkLine(line: string, where: string): void {
   if (!line.includes("Monday")) {
     throw new Error(`${where}: line must keep its concrete habit, Monday`);
   }
+  if (!line.includes("known issue")) {
+    throw new Error(
+      `${where}: line must carry the changelog's known-issue marker`,
+    );
+  }
+  if (line.includes("\n") || line.includes("\r")) {
+    throw new Error(`${where}: line must be a single line, no line breaks`);
+  }
   if (!line.includes("—")) {
     throw new Error(`${where}: line must turn on its em-dash twist`);
   }
